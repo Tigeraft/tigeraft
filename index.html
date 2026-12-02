@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tigeraft – kodulehed</title>
-<meta name="description" content="tigeraft teeb väikeettevõtetele kaasaegseid ja mobiilisõbralikke kodulehti.">
+<meta name="description" content="tigeraft teeb ettevõtetele ja eraisikutele kaasaegseid ja mobiilisõbralikke kodulehti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -78,7 +78,21 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .site .txt small{color:#a0623a;font-weight:600;font-size:13px}
 .site .txt h4{font:800 clamp(22px,3.4vw,40px)/1.05 Manrope,sans-serif;margin:8px 0 12px;letter-spacing:-.03em;color:#2b2118}
 .site .txt p{font-size:clamp(13px,1.3vw,15px);color:#6b5e52;max-width:32ch}
-.site .txt span{display:inline-block;margin-top:18px;background:#2b2118;color:#f6efe6;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px}
+.site{position:relative}
+.site .dbtn{all:unset;cursor:pointer;display:inline-block;margin-top:18px;background:#2b2118;color:#f6efe6;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px}
+.site .dbtn:hover{background:#4a3627}
+.site nav .dl{all:unset;cursor:pointer;font-size:13px;color:#5b5045;padding:4px 2px;border-radius:4px}
+.site nav .dl:hover{color:#2b2118;text-decoration:underline;text-underline-offset:4px}
+.site .dl:focus-visible,.site .dbtn:focus-visible,.px:focus-visible{outline:2px solid #a0623a;outline-offset:3px}
+.pop{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(43,33,24,.22);backdrop-filter:blur(2px)}
+.pop[hidden]{display:none}
+.pcard{width:min(320px,82%);background:#fffaf3;border-radius:16px;padding:18px 20px 24px;display:grid;gap:12px;box-shadow:0 24px 50px -16px rgba(43,33,24,.55);text-align:start}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.phead b{font:800 20px Manrope,sans-serif;color:#2b2118;letter-spacing:-.02em}
+.px{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:22px;line-height:1;color:#5b5045}
+.px:hover{background:#f1e6d8}
+.pcard i{display:block;height:10px;border-radius:6px;background:#efe3d3}.pcard i.s{width:62%}
+.opt{display:inline-block;margin-inline-start:10px;padding:3px 9px;border:1px solid currentColor;border-radius:999px;font:600 12px/1.2 Inter,sans-serif;letter-spacing:0;opacity:.7;vertical-align:3px}
 .site svg{width:100%;height:100%;display:block}
 .phone{position:absolute;right:-2%;bottom:-8%;width:clamp(120px,19vw,200px);aspect-ratio:9/18.5;background:#111;border-radius:28px;padding:8px;box-shadow:0 24px 60px -12px rgba(0,0,0,.5)}
 .phone .scr{height:100%;border-radius:21px;background:#f6efe6;overflow:hidden;display:flex;flex-direction:column;color:#2b2118}
@@ -135,7 +149,7 @@ footer .logo{font-size:18px;color:var(--ink)}
  .site{grid-template-columns:minmax(0,1fr)}.site .art{display:none}.site nav div{display:none}
  .phone{width:110px;right:-1%;bottom:-6%}.tag{display:none}
  .steps{grid-template-columns:minmax(0,1fr)}.step{padding-right:0}.prices{grid-template-columns:minmax(0,1fr)}.price{padding:26px}}
-@media(prefers-reduced-motion:no-preference){.mock{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:no-preference){.pcard{animation:pin .22s ease-out both}@keyframes pin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}.mock{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -149,10 +163,10 @@ footer .logo{font-size:18px;color:var(--ink)}
    <a href="#kontakt" data-i="nav4">Kontakt</a>
   </nav>
   <div class="lang" role="group" aria-label="Keel / Language">
-   <button type="button" id="l-et" data-l="et" aria-pressed="true">ET</button>
+   <button type="button" id="l-et" data-l="et" aria-pressed="true">EST</button>
    <button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button>
   </div>
-  <a class="btn pri" href="#kontakt" data-i="cta1">Küsi pakkumist</a>
+  <a class="btn pri" href="#kontakt" data-i="cta1">Küsige pakkumist</a>
  </div>
 </header>
 
@@ -160,24 +174,24 @@ footer .logo{font-size:18px;color:var(--ink)}
  <section class="band hero">
   <div class="wrap">
    <h1 data-i="h1">Kodulehed, mis toovad kliente.</h1>
-   <p class="lead" data-i="lead">tigeraft teeb väikeettevõtetele kaasaegseid, kiireid ja mobiilisõbralikke kodulehti – ilma suure hinnasildi ja keerulise jututa.</p>
+   <p class="lead" data-i="lead">tigeraft teeb ettevõtetele ja eraisikutele kaasaegseid, kiireid ja mobiilisõbralikke kodulehti ilma suure hinnasildi ja keerulise jututa.</p>
    <div class="cta">
-    <a class="btn pri" href="#kontakt" data-i="cta1">Küsi pakkumist</a>
-    <a class="btn sec" href="#hinnad" data-i="cta2">Vaata hindu</a>
+    <a class="btn pri" href="#kontakt" data-i="cta1">Küsige pakkumist</a>
+    <a class="btn sec" href="#hinnad" data-i="cta2">Vaadake hindu</a>
    </div>
    <div class="ticks"><span data-i="t1">Töötab telefonis ja arvutis</span><span data-i="t2">Eesti ja inglise keeles</span><span data-i="t3">Viljandist üle Eesti</span></div>
   </div>
   <div class="stage">
    <div class="mock">
-    <div class="browser" aria-hidden="true">
+    <div class="browser">
      <div class="bar"><i></i><i></i><i></i><div class="url">kohviklumi.ee</div></div>
-     <div class="site">
-      <nav><b>Lumi</b><div><span>Menüü</span><span>Meist</span><span>Kontakt</span></div></nav>
+     <div class="site" id="demo">
+      <nav><b>Lumi</b><div><button type="button" class="dl" data-pop="m" data-i="dm1">Menüü</button><button type="button" class="dl" data-pop="a" data-i="dm2">Meist</button><button type="button" class="dl" data-pop="c" data-i="dm3">Kontakt</button></div></nav>
       <div class="txt">
-       <small>Kohvik · Viljandi</small>
-       <h4>Värske kohv vanalinna südames</h4>
-       <p>Käsitsi röstitud oad, kodused koogid ja aeglased hommikud.</p>
-       <span>Vaata menüüd</span>
+       <small data-i="dk">Kohvik · Viljandi</small>
+       <h4 data-i="dh">Värske kohv vanalinna südames</h4>
+       <p data-i="dp">Käsitsi röstitud oad, kodused koogid ja aeglased hommikud.</p>
+       <button type="button" class="dbtn" data-pop="m" data-i="db">Vaata menüüd</button>
       </div>
       <div class="art">
        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
@@ -194,9 +208,10 @@ footer .logo{font-size:18px;color:var(--ink)}
         <path d="M180 118c-12-18 12-26 0-46M205 112c-12-18 12-26 0-46M230 118c-12-18 12-26 0-46" fill="none" stroke="#fffaf3" stroke-width="5" stroke-linecap="round" opacity=".75"/>
        </svg>
       </div>
+      <div class="pop" id="pop" hidden><div class="pcard" role="dialog" aria-labelledby="ptitle"><div class="phead"><b id="ptitle">Menüü</b><button type="button" class="px" id="pclose" aria-label="Sulge">×</button></div><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div>
      </div>
     </div>
-    <div class="phone" aria-hidden="true"><div class="scr"><b>Lumi</b><div class="ph"></div><em>Värske kohv vanalinna südames</em><i></i></div></div>
+    <div class="phone" aria-hidden="true"><div class="scr"><b>Lumi</b><div class="ph"></div><em data-i="dh">Värske kohv vanalinna südames</em><i></i></div></div>
     <div class="tag"><b data-i="tagb">100%</b><span data-i="tag">mobiilisõbralik</span></div>
    </div>
   </div>
@@ -204,7 +219,7 @@ footer .logo{font-size:18px;color:var(--ink)}
 
  <section class="band" id="teenused">
   <div class="wrap">
-   <div class="head"><h2 data-i="s1h">Kõik, mida su äri veebis vajab</h2><p class="lead" data-i="s1p">Sina keskendud oma tööle, meie hoolitseme selle eest, et kliendid sind internetis üles leiaksid.</p></div>
+   <div class="head"><h2 data-i="s1h">Kõik, mida teie äri veebis vajab</h2><p class="lead" data-i="s1p">Teie keskendute oma tööle, meie hoolitseme selle eest, et kliendid teid internetis üles leiaksid.</p></div>
    <div class="grid3">
     <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3 data-i="c1h">Uus koduleht</h3><p data-i="c1p">Kaasaegne leht nullist: disain, tekstid ja kõik seadistused. Töötab ideaalselt nii telefonis kui ka arvutis.</p></article>
     <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-i="c2h">Hooldus</h3><p data-i="c2p">Domeen, majutus ja väikesed muudatused ühe kuutasu eest. Leht püsib alati töökorras ja ajakohane.</p></article>
@@ -215,34 +230,34 @@ footer .logo{font-size:18px;color:var(--ink)}
 
  <section class="band soft" id="protsess">
   <div class="wrap">
-   <div class="head"><h2 data-i="s2h">Lihtne protsess, selge tulemus</h2><p class="lead" data-i="s2p">Ei mingit tehnilist žargooni. Sa tead alati, mis toimub ja mis järgmiseks tuleb.</p></div>
+   <div class="head"><h2 data-i="s2h">Lihtne protsess, selge tulemus</h2><p class="lead" data-i="s2p">Ei mingit tehnilist žargooni. Te teate alati, mis toimub ja mis järgmiseks tuleb.</p></div>
    <div class="steps">
-    <div class="step"><h3 data-i="p1h">Vestlus</h3><p data-i="p1p">Räägime, mida su äri vajab ja kes on su kliendid.</p></div>
-    <div class="step"><h3 data-i="p2h">Kavand</h3><p data-i="p2p">Saad esimese kavandi ja ütled, mida muuta. Teeme seda nii kaua, kuni oled rahul.</p></div>
-    <div class="step"><h3 data-i="p3h">Avaldamine</h3><p data-i="p3p">Leht läheb üles sinu enda domeenile ja hakkab kliente tooma.</p></div>
-    <div class="step"><h3 data-i="p4h">Hooldus</h3><p data-i="p4p">Soovi korral hoiame lehte edasi korras, et sa ei peaks selle peale mõtlema.</p></div>
+    <div class="step"><h3 data-i="p1h">Vestlus</h3><p data-i="p1p">Räägime, mida teie äri vajab ja kes on teie kliendid.</p></div>
+    <div class="step"><h3 data-i="p2h">Kavand</h3><p data-i="p2p">Saate esimese kavandi ja ütlete, mida muuta. Teeme seda nii kaua, kuni olete rahul.</p></div>
+    <div class="step"><h3 data-i="p3h">Avaldamine</h3><p data-i="p3p">Leht läheb üles teie enda domeenile ja hakkab kliente tooma.</p></div>
+    <div class="step"><h3 data-i="p4h">Hooldus</h3><p data-i="p4p">Soovi korral uuendame ja parandame lehte edasi, et te ei peaks selle peale aega kulutama.</p></div>
    </div>
   </div>
  </section>
 
  <section class="band" id="hinnad">
   <div class="wrap">
-   <div class="head"><h2 data-i="s3h">Selged hinnad</h2><p class="lead" data-i="s3p">Maksad üks kord lehe eest ja soovi korral väikest kuutasu, et leht töötaks muretult.</p></div>
+   <div class="head"><h2 data-i="s3h">Selged hinnad</h2><p class="lead" data-i="s3p">Maksate üks kord lehe eest ja soovi korral väikest kuutasu, et leht töötaks muretult.</p></div>
    <div class="prices">
     <div class="price">
      <h3 data-i="r1h">Koduleht</h3>
      <div class="amt"><span data-i="from">alates</span> 300 €</div>
      <p class="muted" data-i="r1s">Ühekordne tasu</p>
-     <ul><li data-i="r1a">Kuni 5 alamlehte</li><li data-i="r1b">Mobiilisõbralik disain</li><li data-i="r1c">Kontaktivorm ja kaart</li><li data-i="r1d">Põhiline Google'i optimeerimine</li><li data-i="r1e">Domeeni ja majutuse seadistamine</li></ul>
+     <ul><li data-i="r1a">Kuni 5 alamlehte, rohkem kokkuleppel</li><li data-i="r1b">Mobiilisõbralik disain</li><li data-i="r1c">Kontaktivorm ja kaart</li><li data-i="r1d">Põhiline Google'i optimeerimine</li><li data-i="r1e">Domeeni ja majutuse seadistamine</li></ul>
     </div>
     <div class="price hot">
-     <h3 data-i="r2h">Hoolduspakett</h3>
+     <h3><span data-i="r2h">Hoolduspakett</span><span class="opt" data-i="opt">valikuline</span></h3>
      <div class="amt">20 €<small data-i="mo">/ kuu</small></div>
      <p class="muted" data-i="r2s">Lisaks kodulehele, igal ajal lõpetatav</p>
      <ul><li data-i="r2a">Domeen ja majutus hinnas</li><li data-i="r2b">Väikesed tekstide ja piltide muudatused</li><li data-i="r2c">Tehniline järelevalve</li><li data-i="r2d">Kiire abi, kui midagi juhtub</li></ul>
     </div>
    </div>
-   <p class="note" data-i="note">Täpne hind sõltub sinu vajadustest. Küsi pakkumist – see on tasuta.</p>
+   <p class="note" data-i="note">Täpne hind sõltub teie vajadustest. Küsige pakkumist – see on tasuta.</p>
   </div>
  </section>
 
@@ -259,10 +274,10 @@ footer .logo{font-size:18px;color:var(--ink)}
 
  <section class="band contact" id="kontakt">
   <div class="wrap">
-   <h2 data-i="s5h">Teeme sinu äri nähtavaks</h2>
-   <p class="lead" data-i="s5p">Kirjuta paar rida oma ärist ja vastan sulle ühe tööpäeva jooksul tasuta pakkumisega.</p>
+   <h2 data-i="s5h">Teeme teie äri nähtavaks</h2>
+   <p class="lead" data-i="s5p">Kirjutage paar rida oma ärist ja vastame ühe tööpäeva jooksul tasuta pakkumisega.</p>
    <a class="mail" href="mailto:info@tigeraft.com">info@tigeraft.com</a>
-   <button class="btn pri" type="button" id="copy" data-i="copy">Kopeeri e-posti aadress</button>
+   <button class="btn pri" type="button" id="copy" data-i="copy">Kopeerige e-posti aadress</button>
    <div class="copied" id="copied" aria-live="polite"></div>
   </div>
  </section>
@@ -273,27 +288,27 @@ footer .logo{font-size:18px;color:var(--ink)}
 <script>
 {
 const T={
- et:{nav1:"Teenused",nav2:"Kuidas töötame",nav3:"Hinnad",nav4:"Kontakt",cta1:"Küsi pakkumist",cta2:"Vaata hindu",
-  h1:"Kodulehed, mis toovad kliente.",lead:"tigeraft teeb väikeettevõtetele kaasaegseid, kiireid ja mobiilisõbralikke kodulehti – ilma suure hinnasildi ja keerulise jututa.",
+ et:{nav1:"Teenused",nav2:"Kuidas töötame",nav3:"Hinnad",nav4:"Kontakt",cta1:"Küsige pakkumist",cta2:"Vaadake hindu",
+  h1:"Kodulehed, mis toovad kliente.",lead:"tigeraft teeb ettevõtetele ja eraisikutele kaasaegseid, kiireid ja mobiilisõbralikke kodulehti ilma suure hinnasildi ja keerulise jututa.",
   t1:"Töötab telefonis ja arvutis",t2:"Eesti ja inglise keeles",t3:"Viljandist üle Eesti",tagb:"100%",tag:"mobiilisõbralik",
-  s1h:"Kõik, mida su äri veebis vajab",s1p:"Sina keskendud oma tööle, meie hoolitseme selle eest, et kliendid sind internetis üles leiaksid.",
+  s1h:"Kõik, mida teie äri veebis vajab",s1p:"Teie keskendute oma tööle, meie hoolitseme selle eest, et kliendid teid internetis üles leiaksid.",
   c1h:"Uus koduleht",c1p:"Kaasaegne leht nullist: disain, tekstid ja kõik seadistused. Töötab ideaalselt nii telefonis kui ka arvutis.",
   c2h:"Hooldus",c2p:"Domeen, majutus ja väikesed muudatused ühe kuutasu eest. Leht püsib alati töökorras ja ajakohane.",
   c3h:"Lehe uuendus",c3p:"Vana ja aeglane leht? Muudame selle kaasaegseks, kiireks ja Google'is lihtsamini leitavaks.",
-  s2h:"Lihtne protsess, selge tulemus",s2p:"Ei mingit tehnilist žargooni. Sa tead alati, mis toimub ja mis järgmiseks tuleb.",
-  p1h:"Vestlus",p1p:"Räägime, mida su äri vajab ja kes on su kliendid.",p2h:"Kavand",p2p:"Saad esimese kavandi ja ütled, mida muuta. Teeme seda nii kaua, kuni oled rahul.",
-  p3h:"Avaldamine",p3p:"Leht läheb üles sinu enda domeenile ja hakkab kliente tooma.",p4h:"Hooldus",p4p:"Soovi korral hoiame lehte edasi korras, et sa ei peaks selle peale mõtlema.",
-  s3h:"Selged hinnad",s3p:"Maksad üks kord lehe eest ja soovi korral väikest kuutasu, et leht töötaks muretult.",
-  r1h:"Koduleht",from:"alates",r1s:"Ühekordne tasu",r1a:"Kuni 5 alamlehte",r1b:"Mobiilisõbralik disain",r1c:"Kontaktivorm ja kaart",r1d:"Põhiline Google'i optimeerimine",r1e:"Domeeni ja majutuse seadistamine",
+  s2h:"Lihtne protsess, selge tulemus",s2p:"Ei mingit tehnilist žargooni. Te teate alati, mis toimub ja mis järgmiseks tuleb.",
+  p1h:"Vestlus",p1p:"Räägime, mida teie äri vajab ja kes on teie kliendid.",p2h:"Kavand",p2p:"Saate esimese kavandi ja ütlete, mida muuta. Teeme seda nii kaua, kuni olete rahul.",
+  p3h:"Avaldamine",p3p:"Leht läheb üles teie enda domeenile ja hakkab kliente tooma.",p4h:"Hooldus",p4p:"Soovi korral uuendame ja parandame lehte edasi, et te ei peaks selle peale aega kulutama.",
+  s3h:"Selged hinnad",s3p:"Maksate üks kord lehe eest ja soovi korral väikest kuutasu, et leht töötaks muretult.",
+  r1h:"Koduleht",from:"alates",r1s:"Ühekordne tasu",r1a:"Kuni 5 alamlehte, rohkem kokkuleppel",r1b:"Mobiilisõbralik disain",r1c:"Kontaktivorm ja kaart",r1d:"Põhiline Google'i optimeerimine",r1e:"Domeeni ja majutuse seadistamine",
   r2h:"Hoolduspakett",mo:"/ kuu",r2s:"Lisaks kodulehele, igal ajal lõpetatav",r2a:"Domeen ja majutus hinnas",r2b:"Väikesed tekstide ja piltide muudatused",r2c:"Tehniline järelevalve",r2d:"Kiire abi, kui midagi juhtub",
-  note:"Täpne hind sõltub sinu vajadustest. Küsi pakkumist – see on tasuta.",
+  note:"Täpne hind sõltub teie vajadustest. Küsige pakkumist – see on tasuta.",
   s4h:"Nimi, millel on lugu",a1:"tigeraft on Viljandis tegutsev veebistuudio.",
   a2:"Usun, et ka väikesel kohvikul, juuksuril või meistril peab olema koduleht, mille üle saab uhke olla. Ja see ei pea maksma tuhandeid eurosid.",
-  s5h:"Teeme sinu äri nähtavaks",s5p:"Kirjuta paar rida oma ärist ja vastan sulle ühe tööpäeva jooksul tasuta pakkumisega.",
-  copy:"Kopeeri e-posti aadress",copied:"Kopeeritud!",copyfail:"Kopeeri käsitsi: info@tigeraft.com",foot:"© 2026 tigeraft · Viljandi, Eesti",
-  title:"tigeraft – kodulehed"},
+  s5h:"Teeme teie äri nähtavaks",s5p:"Kirjutage paar rida oma ärist ja vastame ühe tööpäeva jooksul tasuta pakkumisega.",
+  copy:"Kopeerige e-posti aadress",copied:"Kopeeritud!",copyfail:"Kopeerige käsitsi: info@tigeraft.com",foot:"© 2026 tigeraft · Viljandi, Eesti",
+  title:"tigeraft – kodulehed",dm1:"Menüü",dm2:"Meist",dm3:"Kontakt",dk:"Kohvik · Viljandi",dh:"Värske kohv vanalinna südames",dp:"Käsitsi röstitud oad, kodused koogid ja aeglased hommikud.",db:"Vaata menüüd",pm:"Menüü",pa:"Meist",pc:"Kontakt",close:"Sulge",opt:"valikuline"},
  en:{nav1:"Services",nav2:"How we work",nav3:"Pricing",nav4:"Contact",cta1:"Get a quote",cta2:"See pricing",
-  h1:"Websites that bring in customers.",lead:"tigeraft builds modern, fast, mobile-friendly websites for small businesses – without the big price tag or the jargon.",
+  h1:"Websites that bring in customers.",lead:"tigeraft builds modern, fast, mobile-friendly websites for businesses and individuals, without the big price tag or the jargon.",
   t1:"Works on phones and computers",t2:"In Estonian and English",t3:"From Viljandi across Estonia",tagb:"100%",tag:"mobile-friendly",
   s1h:"Everything your business needs online",s1p:"You focus on your work. We make sure customers can find you on the internet.",
   c1h:"New website",c1p:"A modern site from scratch: design, copy and all the setup. Works perfectly on both phones and computers.",
@@ -301,23 +316,33 @@ const T={
   c3h:"Website refresh",c3p:"Old, slow website? We make it modern, fast and easier to find on Google.",
   s2h:"Simple process, clear result",s2p:"No tech jargon. You always know what's happening and what comes next.",
   p1h:"Chat",p1p:"We talk about what your business needs and who your customers are.",p2h:"Draft",p2p:"You get a first draft and tell us what to change. We keep going until you're happy.",
-  p3h:"Launch",p3p:"The site goes live on your own domain and starts bringing in customers.",p4h:"Care",p4p:"If you like, we keep the site in shape so you don't have to think about it.",
+  p3h:"Launch",p3p:"The site goes live on your own domain and starts bringing in customers.",p4h:"Care",p4p:"If you like, we keep updating and fixing the site so you don't have to spend time on it.",
   s3h:"Clear pricing",s3p:"Pay once for the website, plus an optional small monthly fee so it runs worry-free.",
-  r1h:"Website",from:"from",r1s:"One-time fee",r1a:"Up to 5 pages",r1b:"Mobile-friendly design",r1c:"Contact form and map",r1d:"Basic Google optimisation",r1e:"Domain and hosting setup",
+  r1h:"Website",from:"from",r1s:"One-time fee",r1a:"Up to 5 pages, more on request",r1b:"Mobile-friendly design",r1c:"Contact form and map",r1d:"Basic Google optimisation",r1e:"Domain and hosting setup",
   r2h:"Care plan",mo:"/ month",r2s:"On top of the website, cancel anytime",r2a:"Domain and hosting included",r2b:"Small text and image changes",r2c:"Technical monitoring",r2d:"Fast help if something breaks",
   note:"The exact price depends on what you need. Ask for a quote – it's free.",
   s4h:"A name with a story",a1:"tigeraft is a web studio based in Viljandi.",
   a2:"I believe even a small café, hair salon or craftsman deserves a website they can be proud of. And it doesn't have to cost thousands of euros.",
-  s5h:"Let's make your business visible",s5p:"Write a few lines about your business and I'll reply within one working day with a free quote.",
+  s5h:"Let's make your business visible",s5p:"Write a few lines about your business and we'll reply within one working day with a free quote.",
   copy:"Copy email address",copied:"Copied!",copyfail:"Copy it by hand: info@tigeraft.com",foot:"© 2026 tigeraft · Viljandi, Estonia",
-  title:"tigeraft – websites"}
+  title:"tigeraft – websites",dm1:"Menu",dm2:"About",dm3:"Contact",dk:"Café · Viljandi",dh:"Fresh coffee in the heart of the old town",dp:"Hand-roasted beans, homemade cakes and slow mornings.",db:"See the menu",pm:"Menu",pa:"About",pc:"Contact",close:"Close",opt:"optional"}
 };
-let cur="et";
+let cur="et",popKey=null;
+const pop=document.getElementById("pop"),ptitle=document.getElementById("ptitle"),pclose=document.getElementById("pclose");
+let opener=null;
+function openPop(k,btn){popKey=k;opener=btn;ptitle.textContent=T[cur]["p"+k];pop.hidden=false;pclose.focus()}
+function closePop(){pop.hidden=true;popKey=null;if(opener)opener.focus()}
+document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",()=>openPop(b.dataset.pop,b)));
+pclose.addEventListener("click",closePop);
+pop.addEventListener("click",e=>{if(e.target===pop)closePop()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)closePop()});
 function setLang(l){
  if(!T[l])return;cur=l;
  document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[l][el.dataset.i];if(v!=null)el.textContent=v});
  document.title=T[l].title;
+ pclose.setAttribute("aria-label",T[l].close);
+ if(popKey)ptitle.textContent=T[l]["p"+popKey];
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
  document.getElementById("copied").textContent="";
  try{localStorage.setItem("tg-lang",l)}catch(e){}
